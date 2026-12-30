@@ -1,87 +1,90 @@
 # image-host
 
+English | [简体中文](README.zh-CN.md)
+
 [![GitHub repo size](https://img.shields.io/github/repo-size/tylvn/image-host)](https://github.com/tylvn/image-host)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![jsDelivr hits](https://data.jsdelivr.com/v1/package/gh/tylvn/image-host/badge)](https://www.jsdelivr.com/package/gh/tylvn/image-host)
 
-> 基于 GitHub + jsDelivr 的图床仓库，用于集中存储和管理 [tylvn/image-host](https://github.com/tylvn/image-host) 的图片资源。
-> 对外提供访问的是 `picgo/` 中的 WebP 图片，`archive/` 保留对应的原始高质量文件。
+> A personal image host built on GitHub and jsDelivr CDN for [tylvn/image-host](https://github.com/tylvn/image-host).
+> Optimized WebP images in `picgo/` are served externally, while high-quality originals are preserved in `archive/`.
 
-## 目录结构
+## Repository Layout
 
 ```text
 image-host/
-├── picgo/                       # 对外引用目录（PicGo 上传的 WebP 图片）
-│   └── YYYY/MM/DD/              # 按上传日期分层，如 2022/03/31/
+├── picgo/                       # Public image links (WebP uploaded via PicGo)
+│   └── YYYY/MM/DD/              # Grouped by upload date, e.g. 2022/03/31/
 │       └── YYYY-MM-DD-HH-MM-SS.webp
-├── archive/                     # 原图归档目录（高质量源文件，按年月分层）
+├── archive/                     # Original high-quality files (grouped by year/month)
 │   └── YYYY/MM/
 │       └── YYYY-MM-DD-HH-MM-SS.png|jpg|jpeg
-├── LICENSE                      # MIT 许可证
-├── README.md                    # 使用说明
-└── .gitignore                   # 忽略本地编辑器与系统文件
+├── LICENSE                      # MIT license
+├── README.md                    # English documentation
+├── README.zh-CN.md              # Chinese documentation
+└── .gitignore                   # Ignores local editor and system files
 ```
 
-`picgo/` 与 `archive/` 中的文件按「文件名主干」一一对应，例如：
+Files in `picgo/` and `archive/` correspond one-to-one by filename stem:
 
-- 原图：`archive/2022/03/2022-03-31-16-02-59.png`
-- WebP：`picgo/2022/03/31/2022-03-31-16-02-59.webp`
+- Original: `archive/2022/03/2022-03-31-16-02-59.png`
+- WebP: `picgo/2022/03/31/2022-03-31-16-02-59.webp`
 
-## 引用方式
+## Usage
 
-### 推荐使用 jsDelivr CDN（国内访问更稳定、支持缓存）
+### jsDelivr CDN (recommended — fast and cached worldwide)
 
 ```markdown
-![图片描述](https://cdn.jsdelivr.net/gh/tylvn/image-host@main/picgo/2022/03/31/2022-03-31-16-02-59.webp)
+![Image description](https://cdn.jsdelivr.net/gh/tylvn/image-host@main/picgo/2022/03/31/2022-03-31-16-02-59.webp)
 ```
 
-示例：
+Example:
 
-![示例图片](https://cdn.jsdelivr.net/gh/tylvn/image-host@main/picgo/2022/03/31/2022-03-31-16-02-59.webp)
+![Example image](https://cdn.jsdelivr.net/gh/tylvn/image-host@main/picgo/2022/03/31/2022-03-31-16-02-59.webp)
 
-### 使用 GitHub Raw 直链
+### GitHub Raw URL
 
 ```markdown
-![图片描述](https://raw.githubusercontent.com/tylvn/image-host/main/picgo/2022/03/31/2022-03-31-16-02-59.webp)
+![Image description](https://raw.githubusercontent.com/tylvn/image-host/main/picgo/2022/03/31/2022-03-31-16-02-59.webp)
 ```
 
-> **缓存提示**：jsDelivr 会缓存已请求的文件。为避免外部文档中的图片不更新，请**不要覆盖同名文件**，需要替换时请上传新的文件名；如需锁定版本，可将 `@main` 替换为仓库的 release 标签（如 `@v1.0.0`）。
+> **Caching note**: jsDelivr caches requested files. To avoid stale images in existing blog posts or documents, **never overwrite an existing filename** — upload under a new name instead. To pin a fixed version, replace `@main` with a release tag (e.g. `@v1.0.0`).
 
-## 图片规范
+## Image Conventions
 
-| 项目 | 约定 |
+| Item | Convention |
 | --- | --- |
-| 命名 | `YYYY-MM-DD-HH-MM-SS`（24 小时制时间戳），仅使用小写字母、数字与连字符，避免中文、空格和特殊字符 |
-| 对外格式 | WebP（优先），单个文件建议控制在 2 MB 以内 |
-| 归档格式 | PNG / JPEG / JPG 原图，保留在 `archive/YYYY/MM/`，用于重新压缩或备份 |
-| 路径 | `picgo/YYYY/MM/DD/`、`archive/YYYY/MM/`，与文件时间戳中的日期保持一致 |
-| 容量 | 遵循 GitHub 建议：单文件不超过 100 MB，仓库容量不超过 1 GB |
-| 矢量图 | 如需存放 SVG 图标，可另行新增专用目录分类管理；当前仓库以位图为主 |
+| Filename | `YYYY-MM-DD-HH-MM-SS` (24-hour timestamp), lowercase letters, digits and hyphens only; no spaces or non-ASCII characters |
+| Served format | WebP preferred; keep individual files under ~2 MB |
+| Archive format | PNG / JPEG / JPG originals in `archive/YYYY/MM/` for recompression or backup |
+| Directory layout | `picgo/YYYY/MM/DD/` and `archive/YYYY/MM/`, matching the date in the filename |
+| Size limits | Follow GitHub guidance: max 100 MB per file, max 1 GB per repository |
+| Vector graphics | SVG icons can be placed in a dedicated directory if needed; this repository currently hosts raster images |
 
-## PicGo 配置建议
+## PicGo Setup
 
-使用 PicGo 的 GitHub 图床插件时，可按以下参数设置：
+When using the PicGo GitHub uploader plugin, configure:
 
-| 配置项 | 值 |
+| Setting | Value |
 | --- | --- |
-| 仓库名 | `tylvn/image-host` |
-| 分支名 | `main` |
-| 存储路径 | `picgo/{year}/{month}/{day}` |
-| 自定义域名 | `https://cdn.jsdelivr.net/gh/tylvn/image-host@main` |
-| 文件名 | 时间戳命名，与现有 `YYYY-MM-DD-HH-MM-SS` 风格一致 |
+| Repository | `tylvn/image-host` |
+| Branch | `main` |
+| Path | `picgo/{year}/{month}/{day}` |
+| Custom domain | `https://cdn.jsdelivr.net/gh/tylvn/image-host@main` |
+| Filename | Timestamp style matching `YYYY-MM-DD-HH-MM-SS` |
 
-上传前建议先将图片转换为 WebP（质量 80–85），既减小体积又保持清晰度；原图请另行归档到 `archive/YYYY/MM/`。
+Convert images to WebP (quality 80–85) before uploading to reduce size while keeping visual quality, and archive the original in `archive/YYYY/MM/`.
 
-## 更新流程
+## How to Add Images
 
-1. 克隆仓库：`git clone https://github.com/tylvn/image-host.git`
-2. 将原图按 `archive/YYYY/MM/` 归档，转换后的 WebP 放入 `picgo/YYYY/MM/DD/`
-3. 补充或更新本 README 中需要说明的变更（如有）
-4. 提交并推送：`git add . && git commit -m "Add images YYYY-MM-DD" && git push origin main`
-5. 复制 jsDelivr 链接到博客或文档中使用
+1. Clone the repository: `git clone https://github.com/tylvn/image-host.git`
+2. Archive the original under `archive/YYYY/MM/` and place the converted WebP under `picgo/YYYY/MM/DD/`
+3. Update this README if any new convention or note is needed
+4. Commit and push: `git add . && git commit -m "Add images YYYY-MM-DD" && git push origin main`
+5. Copy the jsDelivr URL into your blog or documentation
 
-> 请勿提交 `.history/`、`.vscode/`、系统缩略图等本地文件，这些已由 `.gitignore` 排除。
+> Do not commit local editor histories (`.history/`), editor settings (`.vscode/`), or OS thumbnails; these are excluded by `.gitignore`.
 
-## 许可证
+## License
 
 [MIT](LICENSE) © tylvn
