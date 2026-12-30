@@ -1,11 +1,24 @@
+# 编辑器与本地历史（VSCode Local History 等）
+.history/
+.vscode/
+*.code-workspace
+
 # 系统文件
 .DS_Store
 Thumbs.db
+desktop.ini
 
-# 临时文件
+# 临时 / 备份文件
 *.tmp
 *.temp
+*.bak
+*.swp
+*~
 
-# 大型非图片文件
+# 设计源文件与其他非图片大文件
 *.psd
 *.ai
+*.sketch
+*.fig
+*.xcf
+*.log
